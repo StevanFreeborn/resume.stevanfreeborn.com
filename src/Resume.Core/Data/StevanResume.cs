@@ -20,13 +20,13 @@ public static class StevanResume
       ]
     ),
     Summary: RichText.FromPlain(
-      "Quality engineer who builds test automation from the ground up. For six years I have designed the " +
+      "Quality engineer who builds test automation from the ground up. I have designed the " +
       "frameworks, pipelines, and standards that let Onspring ship an enterprise ASP.NET platform with " +
       "confidence. I test across UI, API, and database layers; write production C#, TypeScript, and Rust; " +
-      "and build practical tooling like CLIs, agent skills, and MCP servers that lets AI agents work reliably " +
-      "against real systems. Before software, I worked as a food scientist under USDA and FDA regulations " +
-      "after earning a degree in biochemistry, training me early in strict specifications, traceability, " +
-      "and empirical testing."
+      "and build practical tooling, including CLIs, agent skills, and MCP servers, that keeps AI agents useful " +
+      "and accountable against real systems. Before software, I worked as a food scientist under USDA and FDA " +
+      "regulations after earning a degree in biochemistry, training me early in strict specifications, " +
+      "traceability, and empirical testing."
     ),
     Skills:
     [
@@ -38,6 +38,8 @@ public static class StevanResume
         "Vitest",
         "UI, API, integration, and regression automation",
         "flaky-test and race-condition diagnosis",
+        "AST-enforced architecture guardrails",
+        "E2E performance observability",
       ]),
       new SkillGroup(".NET & Web", ["ASP.NET Core", ".NET Aspire", "Razor", "Roslyn analyzers", "REST APIs", "Vue", "React"]),
       new SkillGroup("Data", ["PostgreSQL", "relational design and SQL", "SQLite", "Prisma", "test-data management"]),
@@ -48,15 +50,15 @@ public static class StevanResume
         "cross-platform release pipelines",
         "Codecov",
         "semantic-release",
+        "sharded CI execution and concurrency tuning",
       ]),
       new SkillGroup("AI", [
         "Agent Skills",
         "Model Context Protocol",
         "LLM APIs (Anthropic, Gemini)",
         "Microsoft.Extensions.AI",
-        "GitHub Copilot",
-        "Claude Code",
-        "Gemini",
+        "AI coding-agent orchestration (Antigravity, OpenCode, Pi, Copilot, Claude Code, Codex)",
+        "deterministic verification of AI-generated output",
       ]),
       new SkillGroup("Practices", [
         "Test architecture",
@@ -65,6 +67,8 @@ public static class StevanResume
         "test planning",
         "root-cause analysis",
         "Six Sigma",
+        "developer enablement",
+        "technical writing",
       ]),
     ],
     Experience:
@@ -78,9 +82,21 @@ public static class StevanResume
         Bullets:
         [
           RichText.FromPlain(
-            "Built the end-to-end UI test framework from scratch in TypeScript and Playwright, using the " +
-            "Screenplay pattern. It now runs 725+ tests across 87 spec files against dynamic, permission-driven workflows."
+            "Built and own the end-to-end UI test platform for an enterprise GRC SaaS product: 1,600+ Playwright " +
+            "test cases across 90+ spec files, run in Chrome and Edge against permission-driven workflows. Drove " +
+            "full-suite CI to zero flaky tests and zero failures across consecutive runs."
           ),
+          new RichText([
+            new PlainRun("Led an "),
+            new LinkRun(
+              "~800-file migration from Page Object Model to the Screenplay pattern",
+              new Uri("https://blog.stevanfreeborn.com/migrating-playwright-from-pom-to-screenplay")
+            ),
+            new PlainRun(
+              ", restructuring the suite into five packages with strict downward dependencies and TypeScript " +
+              "AST guardrails that keep raw Playwright out of specs and fixtures."
+            ),
+          ]),
           RichText.FromPlain(
             "Built the backend's unit and integration test framework in C# with xUnit and Moq. Integration tests " +
             "verify relational database state and data integrity, and the framework sets the patterns developers follow."
@@ -92,24 +108,41 @@ public static class StevanResume
             "Wired the suites into GitHub Actions: acceptance runs against seven environments, lint and format " +
             "gates, and automated cleanup that keeps runs repeatable."
           ),
-          RichText.FromPlain(
-            "Built a Dockerized, authenticated portal that publishes every run's Playwright reports and traces, " +
-            "so engineers can diagnose flaky tests, race conditions, and environment drift."
-          ),
-          RichText.FromPlain(
-            "Write regression test plans and testing standards. Work with product and development during design " +
-            "so features arrive testable."
-          ),
-          RichText.FromPlain(
-            "Validate new features against functional, performance, and reliability requirements."
-          ),
+          new RichText([
+            new PlainRun(
+              "Built a Dockerized, authenticated report portal and instrumented Playwright to capture per-request " +
+              "TTFB, status, and error telemetry across CI shards. Used the resulting "
+            ),
+            new LinkRun(
+              "performance report",
+              new Uri("https://blog.stevanfreeborn.com/finding-flaky-playwright-tests-with-a-performance-report")
+            ),
+            new PlainRun(
+              " to diagnose environment saturation, right-size CI concurrency, and eliminate load-induced flakes " +
+              "before fixing the remaining deterministic test bugs."
+            ),
+          ]),
+          new RichText([
+            new PlainRun("Built "),
+            new LinkRun(
+              "Stagehand",
+              new Uri("https://blog.stevanfreeborn.com/building-stagehand-a-cli-for-ai-assisted-e2e-authoring")
+            ),
+            new PlainRun(
+              ", an internal CLI and orchestration layer for AI-assisted test authoring. It gives coding agents " +
+              "repository-specific context and deterministic verification, and wraps multiple agent CLIs with " +
+              "isolated git worktrees, batch runs, and bounded retries so test coverage keeps moving alongside " +
+              "other quality work."
+            ),
+          ]),
           RichText.FromPlain(
             "Built a cross-platform .NET CLI for the Onspring API and contributed to its SDKs in .NET, Python, " +
             "JavaScript, Go, and Rust."
           ),
           RichText.FromPlain(
-            "Use AI tools daily to draft tests, analyze coverage, and debug failures. Check AI-generated tests " +
-            "against the system's actual behavior and reject any that are non-deterministic or wrong before they reach CI."
+            "Write regression test plans and testing standards, partner with product and development during design " +
+            "so features arrive testable, and validate new features against functional, performance, and " +
+            "reliability requirements."
           ),
         ]
       ),
@@ -184,6 +217,17 @@ public static class StevanResume
         )
       ),
       new ProjectItem(
+        Name: "Stagehand",
+        Qualifier: "TypeScript",
+        Url: new Uri("https://github.com/StevanFreeborn/OnspringEnd2EndTests/tree/master/tools/stagehand"),
+        Description: RichText.FromPlain(
+          "Harness-agnostic CLI and orchestration layer for AI-assisted Playwright test authoring. Indexes " +
+          "existing Screenplay building blocks, searches platform documentation, drives authenticated UI " +
+          "exploration, runs a deterministic verification gate, and isolates runs in git worktrees across " +
+          "multiple coding-agent CLIs."
+        )
+      ),
+      new ProjectItem(
         Name: "Aspire End-to-End Testing",
         Qualifier: "C#",
         Url: new Uri("https://github.com/StevanFreeborn/aspire-end-to-end-testing"),
@@ -212,7 +256,7 @@ public static class StevanResume
     Education:
     [
       new EducationItem("B.S., Biochemistry", "Missouri Southern State University"),
-      new EducationItem("Software Engineering", "Boot.dev (2026)  •  freeCodeCamp (2021–2022)"),
+      new EducationItem("Software Engineering", "Boot.dev (2026)  •  freeCodeCamp (2021-2022)"),
       new EducationItem("Food Science", "Rutgers University (2016)"),
     ],
     Certifications:

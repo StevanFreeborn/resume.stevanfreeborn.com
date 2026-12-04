@@ -119,7 +119,7 @@ public sealed class TextFormatRenderersTests
     applied.Experience.First(static e => e.Company == "Mid-Land Enterprises").Bullets.Should().HaveCount(2);
 
     StevanResume.Default.Header.Phone.Should().Be("417-540-8870");
-    StevanResume.Default.Projects.Should().HaveCount(5);
+    StevanResume.Default.Projects.Should().HaveCount(6);
   }
 
   [Fact]
