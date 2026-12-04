@@ -4,7 +4,6 @@
     <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
     <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled-extra</ContainerBaseImage>
     <ContainerRepository>resume.stevanfreeborn.com</ContainerRepository>
-    <NoWarn>$(NoWarn);NU1902;NU1903</NoWarn>
 
     <PublishProfile Condition="'$(PublishProfile)' == '' and '$(PublishContainer)' == 'true'">DefaultContainer</PublishProfile>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and ('$(PublishContainer)' == 'true' or '$(PublishProfile)' == 'DefaultContainer')">linux-arm64</RuntimeIdentifier>
