@@ -87,4 +87,65 @@ public sealed class ResumeVariantTests
     firstAjinomoto.Bullets.Should().HaveCount(1).And.NotContain(static b => b.ToPlainText().Contains("Replaced"));
     earlierAjinomoto.Bullets.Select(static b => b.ToPlainText()).Should().Equal("Replaced bullet only on earlier stint.");
   }
+
+  [Fact]
+  public void Apply_RichBulletOverrides_PreserveLinksAndSupportAppend()
+  {
+    var tempDir = Path.Combine(Path.GetTempPath(), "resume-variant-tests", Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(tempDir);
+
+    try
+    {
+      var variantPath = Path.Combine(tempDir, "rich.json");
+      File.WriteAllText(
+        variantPath,
+        """
+        {
+          "experienceOverrides": [
+            {
+              "company": "Onspring",
+              "dateRange": "Aug 2020 – Present",
+              "richBullets": [
+                [
+                  { "text": "Built " },
+                  { "text": "Stagehand", "url": "https://github.com/StevanFreeborn/OnspringEnd2EndTests/tree/master/tools/stagehand" },
+                  { "text": " for AI-assisted test authoring." }
+                ]
+              ],
+              "appendRichBullets": [
+                [
+                  { "text": "See ", "bold": false },
+                  { "text": "details", "url": "https://blog.stevanfreeborn.com/building-stagehand-a-cli-for-ai-assisted-e2e-authoring" },
+                  { "text": "." }
+                ]
+              ],
+              "appendBullets": [
+                "Plain appended bullet."
+              ]
+            }
+          ]
+        }
+        """
+      );
+
+      var variant = ResumeVariant.LoadFromFile(variantPath);
+      var applied = ResumeVariantApplier.Apply(StevanResume.Default, variant);
+      var onspring = applied.Experience.First(static e => e.Company == "Onspring");
+
+      onspring.Bullets.Should().HaveCount(3);
+      onspring.Bullets[0].ToPlainText().Should().Be("Built Stagehand for AI-assisted test authoring.");
+      onspring.Bullets[0].Runs.OfType<Models.LinkRun>().Should().ContainSingle()
+        .Which.Url.Should().Be(new Uri("https://github.com/StevanFreeborn/OnspringEnd2EndTests/tree/master/tools/stagehand"));
+      onspring.Bullets[1].Runs.OfType<Models.LinkRun>().Should().ContainSingle()
+        .Which.Label.Should().Be("details");
+      onspring.Bullets[2].ToPlainText().Should().Be("Plain appended bullet.");
+    }
+    finally
+    {
+      if (Directory.Exists(tempDir))
+      {
+        Directory.Delete(tempDir, recursive: true);
+      }
+    }
+  }
 }

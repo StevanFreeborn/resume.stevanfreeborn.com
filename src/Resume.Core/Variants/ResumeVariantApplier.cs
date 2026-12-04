@@ -123,8 +123,8 @@ public static class ResumeVariantApplier
     foreach (var role in baseExperience)
     {
       var match = overrides.FirstOrDefault(o =>
-        string.Equals(o.Company, role.Company, StringComparison.OrdinalIgnoreCase)
-        && (o.DateRange is null || string.Equals(o.DateRange, role.DateRange, StringComparison.OrdinalIgnoreCase))
+        string.Equals(o.Company, role.Company, StringComparison.OrdinalIgnoreCase) &&
+        (o.DateRange is null || string.Equals(o.DateRange, role.DateRange, StringComparison.OrdinalIgnoreCase))
       );
 
       if (match is null)
@@ -133,9 +133,16 @@ public static class ResumeVariantApplier
         continue;
       }
 
-      var bullets = match.Bullets is not null
-        ? match.Bullets.Select(RichText.FromPlain).ToList()
-        : [.. role.Bullets];
+      var bullets = match.RichBullets is not null
+        ? match.RichBullets.Select(ToRichText).ToList()
+        : match.Bullets is not null
+          ? [.. match.Bullets.Select(RichText.FromPlain)]
+          : [.. role.Bullets];
+
+      if (match.AppendRichBullets is not null)
+      {
+        bullets.AddRange(match.AppendRichBullets.Select(ToRichText));
+      }
 
       if (match.AppendBullets is not null)
       {
@@ -146,5 +153,29 @@ public static class ResumeVariantApplier
     }
 
     return result;
+  }
+
+  private static RichText ToRichText(IReadOnlyList<RichBulletRun> runs)
+  {
+    ArgumentNullException.ThrowIfNull(runs);
+
+    var textRuns = runs.Select(static run =>
+    {
+      var text = run.Text ?? string.Empty;
+
+      if (run.Url is not null)
+      {
+        return new LinkRun(text, run.Url);
+      }
+
+      if (run.Bold)
+      {
+        return new BoldRun(text);
+      }
+
+      return new PlainRun(text) as TextRun;
+    }).ToList();
+
+    return new RichText(textRuns);
   }
 }

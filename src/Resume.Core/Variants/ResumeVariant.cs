@@ -2,11 +2,15 @@ using System.Text.Json;
 
 namespace Resume.Core.Variants;
 
+public sealed record RichBulletRun(string? Text = null, Uri? Url = null, bool Bold = false);
+
 public sealed record ExperienceOverride(
   string Company,
   string? DateRange = null,
   IReadOnlyList<string>? Bullets = null,
-  IReadOnlyList<string>? AppendBullets = null
+  IReadOnlyList<string>? AppendBullets = null,
+  IReadOnlyList<IReadOnlyList<RichBulletRun>>? RichBullets = null,
+  IReadOnlyList<IReadOnlyList<RichBulletRun>>? AppendRichBullets = null
 );
 
 public sealed record ResumeVariant(
@@ -19,7 +23,7 @@ public sealed record ResumeVariant(
   IReadOnlyList<ExperienceOverride>? ExperienceOverrides = null
 )
 {
-  private static readonly JsonSerializerOptions s_jsonOptions = new()
+  private static readonly JsonSerializerOptions JsonOptions = new()
   {
     PropertyNameCaseInsensitive = true,
     ReadCommentHandling = JsonCommentHandling.Skip,
@@ -30,7 +34,7 @@ public sealed record ResumeVariant(
   {
     ArgumentException.ThrowIfNullOrWhiteSpace(path);
     var json = File.ReadAllText(path);
-    return JsonSerializer.Deserialize<ResumeVariant>(json, s_jsonOptions)
+    return JsonSerializer.Deserialize<ResumeVariant>(json, JsonOptions)
       ?? throw new InvalidOperationException($"Variant file '{path}' deserialized to null.");
   }
 }
