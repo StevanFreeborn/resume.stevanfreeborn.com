@@ -29,6 +29,8 @@ out/
 *.tar.gz
 variants/*.json
 !variants/example.variant.json
+!variants/director.variant.json
+!variants/principal-ic.variant.json
 
 ## OS
 .DS_Store

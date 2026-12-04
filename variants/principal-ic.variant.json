@@ -1,0 +1,22 @@
+{
+  "headline": "Principal Quality Platform Engineer  •  Test Automation Architect  •  Developer Tooling",
+  "summary": "Quality platform engineer who builds test systems, developer tooling, and automation architecture from the ground up. At Onspring I have designed the frameworks, pipelines, and standards behind an enterprise ASP.NET SaaS platform, testing across UI, API, and database layers and contributing production C#, TypeScript, and SQL when it unblocks the work. I build practical tooling, including CLIs, agent skills, MCP servers, and AI-assisted authoring workflows, that keeps automation fast, deterministic, and accountable against real systems. Before software, I worked as a food scientist under USDA and FDA regulations after earning a degree in biochemistry, grounding my approach in specifications, traceability, and empirical testing.",
+  "includePhone": true,
+  "additionalSkills": {
+    "Testing": [
+      "performance profiling and telemetry"
+    ],
+    "AI": [
+      "LLM-assisted test generation workflows"
+    ]
+  },
+  "projectNames": [
+    "Stagehand",
+    "onx",
+    "AsyncSyncFlagAnalyzer",
+    "Aspire End-to-End Testing",
+    "onx-skill",
+    "Onspring MCP Server"
+  ],
+  "experienceOverrides": []
+}
