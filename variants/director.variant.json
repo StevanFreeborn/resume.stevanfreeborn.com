@@ -1,0 +1,21 @@
+{
+  "headline": "Quality Engineering Leader  •  Test Strategy & Platform  •  Developer Enablement",
+  "summary": "Quality engineering leader who builds the systems, standards, and tooling that let teams ship with confidence. At Onspring I have owned test strategy and automation for an enterprise ASP.NET SaaS platform, building the frameworks, CI pipelines, and quality gates that reduced release risk and removed QA bottlenecks. I partner across product, development, and release to make quality a shared, measurable practice, and I build practical tooling, including CLIs, agent skills, and MCP servers, that keeps AI-assisted work useful and accountable. Before software, I worked as a food scientist under USDA and FDA regulations after earning a degree in biochemistry, grounding my approach in specifications, traceability, and empirical testing.",
+  "includePhone": true,
+  "additionalSkills": {
+    "Practices": [
+      "test strategy",
+      "release readiness",
+      "cross-team quality leadership"
+    ]
+  },
+  "projectNames": [
+    "Stagehand",
+    "onx",
+    "onx-skill",
+    "Onspring MCP Server",
+    "Aspire End-to-End Testing",
+    "AsyncSyncFlagAnalyzer"
+  ],
+  "experienceOverrides": []
+}
